@@ -1,6 +1,6 @@
 # FastAPI Backend Service and REST API Specification (`v1.1.0`)
 
-This document defines the HTTP endpoints, authentication, security controls, request/response contracts, and error codes exposed by the CosmeticXAI FastAPI service (`backend/api/main.py`).
+This document defines the HTTP endpoints, authentication, security controls, request/response contracts, and error codes exposed by the BeautyMe FastAPI service (`backend/api/main.py`).
 
 ---
 
@@ -16,8 +16,8 @@ This document defines the HTTP endpoints, authentication, security controls, req
   * **Max ingredients per analysis:** `200` items (`422 MAX_INGREDIENTS_EXCEEDED`).
   * **Max request body size:** `6 MB` (`413 PAYLOAD_TOO_LARGE`).
   * **Per-IP sliding-window rate limits (`429 RATE_LIMIT_EXCEEDED`):** Auth endpoints `20 req / 5 min`; Heavy ML/OCR (`/analyze`, `/compare`, `/ocr/*`) `35 req / min`; General endpoints `180 req / min`.
-  * **Optional Client Gate:** Setting `COSMETICXAI_APP_KEY` enforces `X-App-Key` on `/api/v1/*` (exempting `/health`, `/molecule/image`, `/products/image-proxy`).
-  * **Public Mode:** Setting `COSMETICXAI_PUBLIC_MODE=1` disables `/docs`, `/redoc`, and `/openapi.json`.
+  * **Optional Client Gate:** Setting `BEAUTYME_APP_KEY` enforces `X-App-Key` on `/api/v1/*` (exempting `/health`, `/molecule/image`, `/products/image-proxy`).
+  * **Public Mode:** Setting `BEAUTYME_PUBLIC_MODE=1` disables `/docs`, `/redoc`, and `/openapi.json`.
   * **Security Headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(self), microphone=(), geolocation=()`.
 
 ---
@@ -180,7 +180,7 @@ This document defines the HTTP endpoints, authentication, security controls, req
 | `400` | `INVALID_SMILES` / `IMAGE_ENHANCE_ERROR` | Malformed SMILES string or corrupted base64 image payload. |
 | `400` | `USERNAME_INVALID` / `WEAK_PASSWORD` / `EMAIL_INVALID` | Registration or password change failed validation rules. |
 | `401` | `UNAUTHORIZED` / `INVALID_CREDENTIALS` | Missing/expired Bearer token or incorrect credentials. |
-| `403` | `FORBIDDEN_CLIENT` | Missing or invalid `X-App-Key` when `COSMETICXAI_APP_KEY` is active. |
+| `403` | `FORBIDDEN_CLIENT` | Missing or invalid `X-App-Key` when `BEAUTYME_APP_KEY` is active. |
 | `404` | `NOT_FOUND` | Requested scan or resource does not exist for this user. |
 | `409` | `USERNAME_EXISTS` / `EMAIL_EXISTS` | Account with the given username or email already exists. |
 | `413` | `PAYLOAD_TOO_LARGE` | Request `Content-Length` exceeds the `6 MB` security limit. |

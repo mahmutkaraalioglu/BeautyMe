@@ -1,4 +1,4 @@
-"""End-to-end ASGI verification tests for CosmeticXAI FastAPI endpoints."""
+"""End-to-end ASGI verification tests for BeautyMe FastAPI endpoints."""
 
 from __future__ import annotations
 
@@ -300,7 +300,7 @@ async def main() -> None:
     )
     assert st_big == 413 and err413["error_code"] == "PAYLOAD_TOO_LARGE"
 
-    os.environ["COSMETICXAI_APP_KEY"] = "test-secret-app-key"
+    os.environ["BEAUTYME_APP_KEY"] = "test-secret-app-key"
     try:
         st_no_key, err403 = await asgi_request(
             "GET", "/api/v1/products/search", query_string="q=nivea"
@@ -315,7 +315,7 @@ async def main() -> None:
         )
         assert st_with_key == 200
     finally:
-        os.environ.pop("COSMETICXAI_APP_KEY", None)
+        os.environ.pop("BEAUTYME_APP_KEY", None)
 
     # Chunked body-size enforcement (no Content-Length header, > 6 MB raw payload -> 413)
     st_chunk_big, err_chunk413 = await asgi_request(
@@ -338,7 +338,7 @@ async def main() -> None:
         "POST",
         "/api/v1/auth/change-password",
         auth_token=demo_tok,
-        json_body={"current_password": "cosmeticxai_demo", "new_password": "NewStrong1!"},
+        json_body={"current_password": "beautyme_demo", "new_password": "NewStrong1!"},
     )
     assert st_demo_pw == 403 and err_demo_pw["error_code"] == "DEMO_ACCOUNT_PROTECTED"
     await asgi_request("POST", "/api/v1/auth/logout", auth_token=demo_tok)

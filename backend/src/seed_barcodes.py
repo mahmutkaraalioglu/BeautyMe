@@ -193,7 +193,7 @@ def seed_full_obf_database() -> None:
         print(f"1/3 - Downloading full Open Beauty Facts dump ({OBF_DUMP_URL})...")
         with requests.get(
             OBF_DUMP_URL,
-            headers={"User-Agent": "CosmeticXAI-Capstone/1.0"},
+            headers={"User-Agent": "BeautyMe-Capstone/1.0"},
             stream=True,
             timeout=60,
         ) as resp:

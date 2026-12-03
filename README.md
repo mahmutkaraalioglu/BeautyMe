@@ -1,6 +1,6 @@
-# CosmeticXAI — Explainable Machine Learning for Risk Assessment of Cosmetic Ingredients
+# BeautyMe — Explainable Machine Learning for Risk Assessment of Cosmetic Ingredients
 
-**CosmeticXAI** is an end-to-end decision support system that predicts potential toxicity-related biological activities of chemical ingredients found on cosmetic and personal care product labels using their molecular structures (SMILES). It pairs transparent, feature-level justifications via **Explainable AI (SHAP)** and **Applicability Domain (AD)** reliability boundaries with **personal skin & allergy compatibility screening**, a **23,675-product catalog**, **barcode & OCR label scanning**, **side-by-side product comparison**, and **Android + iOS/Web PWA** access.
+**BeautyMe** is an end-to-end decision support system that predicts potential toxicity-related biological activities of chemical ingredients found on cosmetic and personal care product labels using their molecular structures (SMILES). It pairs transparent, feature-level justifications via **Explainable AI (SHAP)** and **Applicability Domain (AD)** reliability boundaries with **personal skin & allergy compatibility screening**, a **23,718-product catalog**, **barcode & OCR label scanning**, **side-by-side product comparison**, and **Android + iOS/Web PWA** access.
 
 > **Important Scientific and Legal Disclaimer:** This system is strictly intended for informational and academic research purposes. Model predictions are derived from *in vitro* cellular assay data (Tox21); they do not constitute definitive proof of safety or hazard for finished cosmetic products, do not account for formulation or concentration effects, and do not replace medical advice or regulatory safety assessments.
 
@@ -9,7 +9,7 @@
 ## 1. Key Features & Technology Stack
 
 * **Cheminformatics & ML/XAI:** Python, RDKit (2D descriptors, Morgan ECFP4 fingerprints, 2D structure PNG rendering), Pandas, NumPy, Scikit-learn, XGBoost, SHAP, Imbalanced-learn.
-* **Backend REST API & Security:** FastAPI (`v1.1.0`, 29 endpoints), Uvicorn, Pydantic, SQLite (CosIng + Open Beauty Facts + User Auth/Profiles/History/Favorites), RapidOCR (ONNX Runtime) + CLAHE label enhancement, `SecurityMiddleware` (per-IP sliding-window rate limiting, 6 MB payload cap, optional `X-App-Key`, SSRF-safe image proxy, `COSMETICXAI_PUBLIC_MODE=1` docs hiding).
+* **Backend REST API & Security:** FastAPI (`v1.1.0`, 29 endpoints), Uvicorn, Pydantic, SQLite (CosIng + Open Beauty Facts + User Auth/Profiles/History/Favorites), RapidOCR (ONNX Runtime) + CLAHE label enhancement, `SecurityMiddleware` (per-IP sliding-window rate limiting, 6 MB payload cap, optional `X-App-Key`, SSRF-safe image proxy, `BEAUTYME_PUBLIC_MODE=1` docs hiding).
 * **Cross-Platform Client (Android + Web / iOS Safari PWA):** Flutter (Dart), Material 3, Provider state management, **EN | TR** bilingual interface, **Dual Theme** (Soft Powder Pink Light Mode & Velvet Midnight Navy Dark Mode), on-device ML Kit OCR (Android) + server-side RapidOCR fallback (Web/iOS), live camera barcode scanner (`mobile_scanner`), custom interactive SHAP charts and formulation infographics.
 * **Data Sources:** MoleculeNet Tox21 (`7,831` compounds across 12 endpoints), European Commission CosIng Database (`24,074` INCI entries), PubChem SMILES mapping, Open Beauty Facts (`23,675` products / `17,524` photographed catalog items).
 
@@ -18,7 +18,7 @@
 ## 2. Repository Structure
 
 ```text
-CosmeticXAI/
+BeautyMe/
 ├── README.md                          # Project overview and quick start guide
 ├── start_backend.bat                  # Local FastAPI server launcher (LAN 0.0.0.0:8000)
 ├── start_emulator.bat                 # Android emulator launcher
@@ -98,5 +98,5 @@ flutter test
 
 ### 3.3. Public HTTPS Access (Web & iOS Safari PWA)
 1. If you modified the Flutter UI, rebuild the Web bundle with `build_web_pwa.bat` (outputs into `backend/web_dist/`).
-2. Double-click `start_public_tunnel.bat` to launch FastAPI in hardened public mode (`COSMETICXAI_PUBLIC_MODE=1`) behind a free Cloudflare HTTPS tunnel (`https://<random>.trycloudflare.com`).
+2. Double-click `start_public_tunnel.bat` to launch FastAPI in hardened public mode (`BEAUTYME_PUBLIC_MODE=1`) behind a free Cloudflare HTTPS tunnel (`https://<random>.trycloudflare.com`).
 3. Open the generated HTTPS URL directly on **iPhone Safari** (*Share → Add to Home Screen*), **Android Chrome**, or any desktop browser. For 24/7 free cloud hosting on Hugging Face Spaces, see [docs/PUBLIC_DEPLOY.md](docs/PUBLIC_DEPLOY.md).

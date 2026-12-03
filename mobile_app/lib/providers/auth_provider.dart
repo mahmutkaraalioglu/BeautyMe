@@ -6,9 +6,9 @@ import '../models/user_models.dart';
 import '../services/api_service.dart';
 
 class AuthProvider extends ChangeNotifier {
-  static const _tokenKey = 'cosmeticxai_auth_token';
-  static const _guestProfileKey = 'cosmeticxai_guest_profile';
-  static const _guestFavoritesKey = 'cosmeticxai_guest_favorites';
+  static const _tokenKey = 'beautyme_auth_token';
+  static const _guestProfileKey = 'beautyme_guest_profile';
+  static const _guestFavoritesKey = 'beautyme_guest_favorites';
 
   final ApiService apiService;
 

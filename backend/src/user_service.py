@@ -467,7 +467,7 @@ def login_or_create_demo_user(conn: sqlite3.Connection) -> Dict[str, Any]:
             """,
             (
                 demo_username,
-                "zeynep@cosmeticxai.app",
+                "zeynep@beautyme.app",
                 "Zeynep Kaya (Demo)",
                 _hash_password(secrets.token_urlsafe(24)),
                 now,

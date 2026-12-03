@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo =====================================================================
-echo   CosmeticXAI - Web / iOS PWA Derleme (Flutter Web to backend/web_dist)
+echo   BeautyMe - Web / iOS PWA Derleme (Flutter Web to backend/web_dist)
 echo =====================================================================
 echo.
 

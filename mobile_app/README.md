@@ -1,4 +1,4 @@
-# cosmetic_xai
+# beautyme
 
 A new Flutter project.
 

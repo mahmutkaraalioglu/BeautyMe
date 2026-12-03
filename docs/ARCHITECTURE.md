@@ -1,6 +1,6 @@
 # Software Architecture Design
 
-This document defines the overall software architecture, layer responsibilities, security controls, and end-to-end data flow for **CosmeticXAI** (*Explainable Machine Learning for Risk Assessment of Cosmetic Ingredients*).
+This document defines the overall software architecture, layer responsibilities, security controls, and end-to-end data flow for **BeautyMe** (*Explainable Machine Learning for Risk Assessment of Cosmetic Ingredients*).
 
 ---
 
@@ -11,7 +11,7 @@ To isolate native C++ cheminformatics (`RDKit`), gradient-boosted ML inference, 
 1. **Presentation Layer (Flutter — Android & Web/iOS Safari PWA):**
    Provides the Hub Dashboard, categorized 23,675-product photo catalog, favorites, side-by-side formulation comparison, manual/OCR/barcode ingredient entry, user auth & personal skin/allergy profile, scan history, bilingual **EN | TR** UI, and **Light (Powder Pink) / Dark (Midnight Navy)** themes. On Web/iOS, the compiled Flutter bundle (`backend/web_dist/`) is served directly from FastAPI at `/` (same-origin, zero CORS issues).
 2. **Security & Edge Middleware Layer (`backend/src/security.py`):**
-   Wraps every incoming request with sliding-window per-IP rate limiting (separate `auth`, `heavy`, and `general` tiers), a strict `6 MB` payload cap (`HTTP 413`), optional shared `X-App-Key` client gating, hardened HTTP headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy: camera=(self)`), and public-mode OpenAPI/Swagger suppression (`COSMETICXAI_PUBLIC_MODE=1`).
+   Wraps every incoming request with sliding-window per-IP rate limiting (separate `auth`, `heavy`, and `general` tiers), a strict `6 MB` payload cap (`HTTP 413`), optional shared `X-App-Key` client gating, hardened HTTP headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy: camera=(self)`), and public-mode OpenAPI/Swagger suppression (`BEAUTYME_PUBLIC_MODE=1`).
 3. **Application & API Layer (`backend/api/main.py`):**
    Exposes **29 REST endpoints** under `/api/v1` covering analysis, side-by-side comparison, authentication & sessions, skin/allergy profiles, scan history, favorite products, 7-category catalog search, SSRF-allowlisted Open Beauty Facts image proxying, barcode lookup/registration, CLAHE + RapidOCR normalization, and RDKit 2D chemical structure rendering.
 4. **Inference, Explainability & Personalization Layer:**

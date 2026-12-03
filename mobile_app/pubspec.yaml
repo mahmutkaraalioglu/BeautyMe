@@ -1,5 +1,5 @@
-name: cosmetic_xai
-description: Explainable ML mobile client for cosmetic ingredient risk screening.
+name: beautyme
+description: BeautyMe — Explainable ML mobile client for cosmetic ingredient risk screening.
 publish_to: "none"
 version: 1.0.0+1
 

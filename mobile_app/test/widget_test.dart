@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:cosmetic_xai/main.dart';
-import 'package:cosmetic_xai/services/ocr_service.dart';
+import 'package:beautyme/main.dart';
+import 'package:beautyme/services/ocr_service.dart';
 
 void main() {
   setUp(() {
@@ -13,7 +13,7 @@ void main() {
   testWidgets(
       'DashboardScreen renders Hub sections in EN/TR and navigates to simplified InputScreen with Clear button',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const CosmeticXaiApp(skipSplashInit: true));
+    await tester.pumpWidget(const BeautyMeApp(skipSplashInit: true));
 
     // Hub Dashboard renders in English by default
     expect(find.text('BeautyMe'), findsOneWidget);

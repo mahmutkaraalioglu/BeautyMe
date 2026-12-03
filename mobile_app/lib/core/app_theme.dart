@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  static const _themeKey = 'cosmeticxai_theme_mode';
+  static const _themeKey = 'beautyme_theme_mode';
 
   ThemeMode _themeMode = ThemeMode.light;
 

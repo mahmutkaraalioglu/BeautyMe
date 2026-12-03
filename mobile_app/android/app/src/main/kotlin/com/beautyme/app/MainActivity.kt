@@ -1,4 +1,4 @@
-package com.example.cosmetic_xai
+package com.beautyme.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,4 +1,4 @@
-"""Security middleware for public internet deployment of CosmeticXAI API.
+"""Security middleware for public internet deployment of BeautyMe API.
 
 Provides:
 - Sliding-window per-IP rate limiting with bounded memory (strict on auth & heavy ML/OCR endpoints)
@@ -86,7 +86,10 @@ class SecurityMiddleware:
                 self._buckets.pop(k, None)
 
     def _check_rate_limit(self, ip: str, path: str) -> Tuple[bool, int]:
-        if os.environ.get("COSMETICXAI_DISABLE_RATELIMIT") == "1":
+        if (
+            os.environ.get("BEAUTYME_DISABLE_RATELIMIT") == "1"
+            or os.environ.get("COSMETICXAI_DISABLE_RATELIMIT") == "1"
+        ):
             return True, 0
 
         if any(path.startswith(p) for p in AUTH_PREFIXES):
@@ -126,7 +129,11 @@ class SecurityMiddleware:
         mutable.setdefault(
             "permissions-policy", "camera=(self), microphone=(), geolocation=()"
         )
-        if is_https or os.environ.get("COSMETICXAI_PUBLIC_MODE") == "1":
+        if (
+            is_https
+            or os.environ.get("BEAUTYME_PUBLIC_MODE") == "1"
+            or os.environ.get("COSMETICXAI_PUBLIC_MODE") == "1"
+        ):
             mutable.setdefault(
                 "strict-transport-security", "max-age=31536000; includeSubDomains"
             )
@@ -201,8 +208,12 @@ class SecurityMiddleware:
                 )
                 return
 
-        # 2. Optional App Key guard (enabled automatically when COSMETICXAI_APP_KEY env var is set)
-        expected_key = os.environ.get("COSMETICXAI_APP_KEY", "").strip()
+        # 2. Optional App Key guard (enabled automatically when BEAUTYME_APP_KEY env var is set)
+        expected_key = (
+            os.environ.get("BEAUTYME_APP_KEY")
+            or os.environ.get("COSMETICXAI_APP_KEY")
+            or ""
+        ).strip()
         if (
             expected_key
             and method != "OPTIONS"

@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo =====================================================================
-echo   CosmeticXAI - Ucretsiz Guvenli Internet Tuneli (Cloudflare HTTPS)
+echo   BeautyMe - Ucretsiz Guvenli Internet Tuneli (Cloudflare HTTPS)
 echo =====================================================================
 echo.
 echo [Guvenlik] Sunucu yalnizca 127.0.0.1:8000 uzerinde yerel calisir;
@@ -25,8 +25,8 @@ if errorlevel 1 (
     )
 )
 
-echo [1/2] Guvenli CosmeticXAI Backend arka planda baslatiliyor...
-start /min "CosmeticXAI Secure Backend" /D "%~dp0backend" cmd /k "set COSMETICXAI_PUBLIC_MODE=1 && venv\Scripts\uvicorn.exe api.main:app --host 127.0.0.1 --port 8000"
+echo [1/2] Guvenli BeautyMe Backend arka planda baslatiliyor...
+start /min "BeautyMe Secure Backend" /D "%~dp0backend" cmd /k "set BEAUTYME_PUBLIC_MODE=1 && venv\Scripts\uvicorn.exe api.main:app --host 127.0.0.1 --port 8000"
 
 timeout /t 4 /nobreak >nul
 

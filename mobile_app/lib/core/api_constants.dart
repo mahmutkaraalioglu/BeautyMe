@@ -4,8 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ApiConstants {
   ApiConstants._();
 
-  static const String _prefBaseUrlKey = 'cosmeticxai_custom_api_url';
-  static const String _prefAppKeyKey = 'cosmeticxai_custom_app_key';
+  static const String _prefBaseUrlKey = 'beautyme_custom_api_url';
+  static const String _prefAppKeyKey = 'beautyme_custom_app_key';
 
   /// Compile-time default URL for native Android/iOS builds.
   static const String _compiledBaseUrl = String.fromEnvironment(
@@ -26,8 +26,11 @@ class ApiConstants {
   }
 
   static const String defaultAppKey = String.fromEnvironment(
-    'COSMETICXAI_APP_KEY',
-    defaultValue: '',
+    'BEAUTYME_APP_KEY',
+    defaultValue: String.fromEnvironment(
+      'COSMETICXAI_APP_KEY',
+      defaultValue: '',
+    ),
   );
 
   static String? _runtimeBaseUrl;

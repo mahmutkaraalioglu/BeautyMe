@@ -1,1 +1,1 @@
-"""CosmeticXAI FastAPI service package."""
+"""BeautyMe FastAPI service package."""

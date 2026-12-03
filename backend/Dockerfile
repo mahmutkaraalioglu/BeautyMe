@@ -3,7 +3,7 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    COSMETICXAI_PUBLIC_MODE=1 \
+    BEAUTYME_PUBLIC_MODE=1 \
     PORT=7860
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

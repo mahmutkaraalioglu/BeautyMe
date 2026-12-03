@@ -1,6 +1,6 @@
 # Flutter Client Design Document (Android + Web / iOS Safari PWA)
 
-This document specifies the user interface architecture, dual-theme system, bilingual localization, screen navigation flows, core widgets, and cross-platform adaptations for the **CosmeticXAI** Flutter application (`mobile_app/`).
+This document specifies the user interface architecture, dual-theme system, bilingual localization, screen navigation flows, core widgets, and cross-platform adaptations for the **BeautyMe** Flutter application (`mobile_app/`).
 
 ---
 
@@ -76,7 +76,7 @@ flowchart TB
 ### 3.6. Authentication, Skin Profile, History & Settings (`auth_screen.dart`, `profile_history_screen.dart`, `settings_screen.dart`)
 * **Auth Screen:** Login by **username or email**, one-tap **Demo Account**, password visibility eye icon, and a live **5-rule strong password checklist** during registration.
 * **Skin Profile & History:** Configure skin type (`Normal`, `Dry`, `Oily`, `Combination`, `Sensitive`, `Acne-Prone`), custom allergens, 6 free-from switches, and pregnancy/endocrine sensitivity; browse, favorite, reopen, or delete past scans.
-* **Settings Screen:** Appearance (Light/Dark), Language (EN/TR), Account Management (Change Password with 5-rule live checklist & eye toggles, Clear Scan History, Delete Account, Sign Out returning to Hub), 5-item bilingual FAQ accordion, and a **hidden developer Server URL switcher** (unlocked by tapping the *"About CosmeticXAI"* card 5 times so end users never see technical server settings).
+* **Settings Screen:** Appearance (Light/Dark), Language (EN/TR), Account Management (Change Password with 5-rule live checklist & eye toggles, Clear Scan History, Delete Account, Sign Out returning to Hub), 5-item bilingual FAQ accordion, and a **hidden developer Server URL switcher** (unlocked by tapping the *"About BeautyMe"* card 5 times so end users never see technical server settings).
 
 ---
 

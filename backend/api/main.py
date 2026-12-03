@@ -1,4 +1,4 @@
-"""FastAPI REST service for CosmeticXAI ingredient analysis, personalization, catalog, and XAI."""
+"""FastAPI REST service for BeautyMe ingredient analysis, personalization, catalog, and XAI."""
 
 from __future__ import annotations
 
@@ -253,7 +253,14 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-PUBLIC_MODE = os.environ.get("COSMETICXAI_PUBLIC_MODE", "0") == "1"
+def _get_env(primary: str, legacy: str, default: str = "") -> str:
+    val = os.environ.get(primary)
+    if val is not None:
+        return val
+    return os.environ.get(legacy, default)
+
+
+PUBLIC_MODE = _get_env("BEAUTYME_PUBLIC_MODE", "COSMETICXAI_PUBLIC_MODE", "0") == "1"
 
 app = FastAPI(
     title="BeautyMe API",
@@ -265,7 +272,9 @@ app = FastAPI(
     openapi_url=None if PUBLIC_MODE else "/openapi.json",
 )
 
-_raw_origins = os.environ.get("COSMETICXAI_ALLOWED_ORIGINS", "").strip()
+_raw_origins = _get_env(
+    "BEAUTYME_ALLOWED_ORIGINS", "COSMETICXAI_ALLOWED_ORIGINS", ""
+).strip()
 ALLOWED_CORS_ORIGINS = (
     [o.strip() for o in _raw_origins.split(",") if o.strip()]
     if _raw_origins

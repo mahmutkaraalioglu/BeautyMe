@@ -1,4 +1,4 @@
-"""Pydantic request and response schemas for CosmeticXAI API."""
+"""Pydantic request and response schemas for BeautyMe API."""
 
 from __future__ import annotations
 

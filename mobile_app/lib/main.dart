@@ -11,13 +11,13 @@ import 'screens/dashboard_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ApiConstants.loadSavedConfig();
-  runApp(const CosmeticXaiApp());
+  runApp(const BeautyMeApp());
 }
 
-class CosmeticXaiApp extends StatelessWidget {
+class BeautyMeApp extends StatelessWidget {
   final bool skipSplashInit;
 
-  const CosmeticXaiApp({super.key, this.skipSplashInit = false});
+  const BeautyMeApp({super.key, this.skipSplashInit = false});
 
   @override
   Widget build(BuildContext context) {

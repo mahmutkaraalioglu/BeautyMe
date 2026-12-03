@@ -26,7 +26,7 @@ if str(BACKEND_DIR) not in sys.path:
 from src.user_service import ensure_product_category_groups
 
 SQLITE_PATH = BACKEND_DIR / "data" / "processed" / "cosing_dictionary.sqlite"
-HEADERS = {"User-Agent": "CosmeticXAI-Capstone/1.1 (Turkey Retail Seeder)"}
+HEADERS = {"User-Agent": "BeautyMe-Capstone/1.1 (Turkey Retail Seeder)"}
 
 FIELDS = (
     "code,product_name,product_name_tr,product_name_en,brands,stores,countries_tags,"
