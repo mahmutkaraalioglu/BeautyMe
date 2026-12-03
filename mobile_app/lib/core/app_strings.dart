@@ -245,7 +245,7 @@ class AppStrings {
           {
             'q': 'Bu sonuçlar tıbbi veya resmi güvenlik onayı yerine geçer mi?',
             'a':
-                'Hayır. CosmeticXAI, in vitro Tox21 hücresel testlerine ve AB CosIng kayıtlarına dayalı bilgilendirici bir karar destek aracıdır. Ürün konsantrasyonunu veya klinik dermatolojik testleri ölçmez; tıbbi teşhis veya yasal onay yerine geçmez.',
+                'Hayır. BeautyMe, in vitro Tox21 hücresel testlerine ve AB CosIng kayıtlarına dayalı bilgilendirici bir karar destek aracıdır. Ürün konsantrasyonunu veya klinik dermatolojik testleri ölçmez; tıbbi teşhis veya yasal onay yerine geçmez.',
           },
         ]
       : const [
@@ -272,15 +272,15 @@ class AppStrings {
           {
             'q': 'Do these results replace medical or regulatory advice?',
             'a':
-                'No. CosmeticXAI is an informational decision-support tool based on in vitro Tox21 assays and EU CosIng records. It does not account for formulation concentration and does not constitute medical or regulatory approval.',
+                'No. BeautyMe is an informational decision-support tool based on in vitro Tox21 assays and EU CosIng records. It does not account for formulation concentration and does not constitute medical or regulatory approval.',
           },
         ];
 
   String get settingsAboutTitle =>
-      tr ? 'CosmeticXAI Hakkında' : 'About CosmeticXAI';
+      tr ? 'BeautyMe Hakkında' : 'About BeautyMe';
   String get settingsAboutBody => tr
-      ? 'CosmeticXAI, 12 Tox21 biyolojik aktivite yolağı için açıklanabilir makine öğrenmesi (SHAP), Tanimoto Uygulama Alanı (AD) güvenilirlik analizi ve AB CosIng veritabanını birleştiren bir karar destek uygulamasıdır.'
-      : 'CosmeticXAI combines explainable ML (SHAP) across 12 Tox21 endpoints, Tanimoto Applicability Domain screening, and the EU CosIng database.';
+      ? 'BeautyMe, 12 Tox21 biyolojik aktivite yolağı için açıklanabilir makine öğrenmesi (SHAP), Tanimoto Uygulama Alanı (AD) güvenilirlik analizi ve AB CosIng veritabanını birleştiren bir karar destek uygulamasıdır.'
+      : 'BeautyMe combines explainable ML (SHAP) across 12 Tox21 endpoints, Tanimoto Applicability Domain screening, and the EU CosIng database.';
 
   // Favorites Screen
   String get favoritesTitle => tr ? 'Favori Ürünlerim' : 'My Favorite Products';

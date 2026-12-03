@@ -100,7 +100,7 @@ class _AuthScreenState extends State<AuthScreen> {
             Icon(Icons.spa_rounded,
                 color: AppTheme.accentColor(context), size: 22),
             const SizedBox(width: 8),
-            const Text('CosmeticXAI'),
+            const Text('BeautyMe'),
           ],
         ),
         actions: const [LanguageToggleButton()],

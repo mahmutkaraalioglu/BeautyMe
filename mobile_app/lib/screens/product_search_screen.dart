@@ -28,7 +28,7 @@ class ProductSearchScreen extends StatefulWidget {
 
 class _ProductSearchScreenState extends State<ProductSearchScreen> {
   static const Map<String, String> _imageHeaders = {
-    'User-Agent': 'CosmeticXAI/1.0 (Android; Capstone Project)',
+    'User-Agent': 'BeautyMe/1.0 (Android; Capstone Project)',
   };
 
   final TextEditingController _searchCtrl = TextEditingController();

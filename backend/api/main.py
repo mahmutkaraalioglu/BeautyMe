@@ -256,7 +256,7 @@ async def lifespan(_app: FastAPI):
 PUBLIC_MODE = os.environ.get("COSMETICXAI_PUBLIC_MODE", "0") == "1"
 
 app = FastAPI(
-    title="CosmeticXAI API",
+    title="BeautyMe API",
     description="Explainable ML, Applicability Domain & Personalized Screening API",
     version="1.1.0",
     lifespan=lifespan,
@@ -895,7 +895,7 @@ async def proxy_product_image(url: str = Query(..., min_length=10, max_length=60
     try:
         with requests.get(
             clean_url,
-            headers={"User-Agent": "CosmeticXAI/1.0 (Web PWA; Capstone Project)"},
+            headers={"User-Agent": "BeautyMe/1.0 (Web PWA; Capstone Project)"},
             timeout=6.0,
             allow_redirects=False,
             stream=True,
@@ -1216,7 +1216,7 @@ async def lookup_barcode(code: str) -> BarcodeLookupResponse:
     finally:
         conn.close()
 
-    headers = {"User-Agent": "CosmeticXAI-Capstone/1.1"}
+    headers = {"User-Agent": "BeautyMe-Capstone/1.1"}
     fields = "product_name,product_name_tr,brands,ingredients_text,ingredients_text_en,ingredients_text_tr,ingredients_text_de,ingredients_text_fr,ingredients,image_front_small_url,image_small_url,main_category_en"
     sources = [
         ("Open Beauty Facts", f"https://world.openbeautyfacts.org/api/v2/product/{clean_code}.json?fields={fields}"),

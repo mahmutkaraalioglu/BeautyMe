@@ -387,7 +387,7 @@ async def main() -> None:
     build_web_index = BACKEND_DIR.parent / "mobile_app" / "build" / "web" / "index.html"
     if web_dist_index.exists() or build_web_index.exists():
         st_web, web_body = await asgi_request("GET", "/")
-        assert st_web == 200 and "CosmeticXAI" in web_body.get("_raw_text", "")
+        assert st_web == 200 and "BeautyMe" in web_body.get("_raw_text", "")
         print("WEB PWA ROOT SERVED: 200 OK")
 
     print("ALL API TESTS PASSED!")

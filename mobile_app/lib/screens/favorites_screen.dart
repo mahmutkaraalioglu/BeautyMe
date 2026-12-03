@@ -28,7 +28,7 @@ class FavoritesScreen extends StatefulWidget {
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
   static const Map<String, String> _imageHeaders = {
-    'User-Agent': 'CosmeticXAI/1.0 (Android; Capstone Project)',
+    'User-Agent': 'BeautyMe/1.0 (Android; Capstone Project)',
   };
 
   final List<ProductCatalogItem> _compareQueue = [];

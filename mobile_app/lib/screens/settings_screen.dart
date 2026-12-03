@@ -732,7 +732,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 12),
 
-          // 5. About CosmeticXAI (Tap 5 times to unlock hidden developer server switcher)
+          // 5. About BeautyMe (Tap 5 times to unlock hidden developer server switcher)
           GestureDetector(
             onTap: _onAboutTapped,
             child: Container(

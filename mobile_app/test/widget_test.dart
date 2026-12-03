@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(const CosmeticXaiApp(skipSplashInit: true));
 
     // Hub Dashboard renders in English by default
-    expect(find.text('CosmeticXAI'), findsOneWidget);
+    expect(find.text('BeautyMe'), findsOneWidget);
     expect(find.text('Scan Barcode'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Analyze without barcode'), findsOneWidget);
