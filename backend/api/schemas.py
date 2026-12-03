@@ -30,13 +30,13 @@ class IngredientSearchResponse(BaseModel):
 
 
 class UserProfilePayload(BaseModel):
-    full_name: Optional[str] = None
-    age_group: str = "25-34"
-    skin_type: str = "normal"
-    skin_concerns: List[str] = Field(default_factory=list)
-    allergies: List[str] = Field(default_factory=list)
-    avoid_groups: List[str] = Field(default_factory=list)
-    notes: str = ""
+    full_name: Optional[str] = Field(default=None, max_length=120)
+    age_group: str = Field(default="25-34", max_length=32)
+    skin_type: str = Field(default="normal", max_length=32)
+    skin_concerns: List[str] = Field(default_factory=list, max_length=50)
+    allergies: List[str] = Field(default_factory=list, max_length=100)
+    avoid_groups: List[str] = Field(default_factory=list, max_length=50)
+    notes: str = Field(default="", max_length=1000)
 
 
 class UserProfileResponse(UserProfilePayload):
@@ -54,15 +54,15 @@ class UserInfo(BaseModel):
 
 class RegisterRequest(BaseModel):
     username: str = Field(..., min_length=3, max_length=40)
-    email: Optional[str] = None
+    email: Optional[str] = Field(default=None, max_length=254)
     password: str = Field(..., min_length=1, max_length=128)
-    full_name: Optional[str] = None
+    full_name: Optional[str] = Field(default=None, max_length=120)
     profile: Optional[UserProfilePayload] = None
 
 
 class LoginRequest(BaseModel):
-    identifier: str = Field(..., min_length=1, description="Username or email address.")
-    password: str = Field(..., min_length=1)
+    identifier: str = Field(..., min_length=1, max_length=254, description="Username or email address.")
+    password: str = Field(..., min_length=1, max_length=128)
 
 
 class AuthResponse(BaseModel):
@@ -72,12 +72,12 @@ class AuthResponse(BaseModel):
 
 
 class ChangePasswordRequest(BaseModel):
-    current_password: str = Field(..., min_length=1)
+    current_password: str = Field(..., min_length=1, max_length=128)
     new_password: str = Field(..., min_length=1, max_length=128)
 
 
 class DeleteAccountRequest(BaseModel):
-    password: Optional[str] = None
+    password: Optional[str] = Field(default=None, max_length=128)
 
 
 # --- Analysis & Personalization Schemas ---
@@ -110,7 +110,7 @@ class PersonalizedSummary(BaseModel):
 
 
 class AnalyzeRequest(BaseModel):
-    raw_text: str = Field(..., description="Comma or newline separated INCI ingredient list.")
+    raw_text: str = Field(..., max_length=20000, description="Comma or newline separated INCI ingredient list.")
     top_k_shap: int = Field(default=5, ge=1, le=20)
     shap_endpoints_limit: int = Field(
         default=3,
@@ -118,9 +118,9 @@ class AnalyzeRequest(BaseModel):
         le=12,
         description="Compute local SHAP attributions for the top N highest-signal endpoints.",
     )
-    product_name: Optional[str] = None
-    brands: Optional[str] = None
-    barcode: Optional[str] = None
+    product_name: Optional[str] = Field(default=None, max_length=200)
+    brands: Optional[str] = Field(default=None, max_length=200)
+    barcode: Optional[str] = Field(default=None, max_length=64)
     save_to_history: bool = True
     profile_override: Optional[UserProfilePayload] = None
 
@@ -235,12 +235,12 @@ class ScanDetailResponse(BaseModel):
 
 
 class FavoriteProductRequest(BaseModel):
-    barcode: str
-    product_name: str
-    brands: Optional[str] = None
-    ingredients_text: str
-    image_url: Optional[str] = None
-    category: Optional[str] = None
+    barcode: str = Field(..., min_length=1, max_length=64)
+    product_name: str = Field(..., min_length=1, max_length=200)
+    brands: Optional[str] = Field(default=None, max_length=200)
+    ingredients_text: str = Field(..., min_length=1, max_length=20000)
+    image_url: Optional[str] = Field(default=None, max_length=600)
+    category: Optional[str] = Field(default=None, max_length=200)
 
 
 class FavoriteProductsResponse(BaseModel):
@@ -257,7 +257,7 @@ class FavoriteToggleRequest(BaseModel):
 
 class CompareProductInput(BaseModel):
     name: str = Field(..., min_length=1, max_length=120)
-    raw_text: str = Field(..., min_length=1)
+    raw_text: str = Field(..., min_length=1, max_length=20000)
 
 
 class CompareRequest(BaseModel):
@@ -301,8 +301,8 @@ class CompareResponse(BaseModel):
 
 
 class OcrNormalizeRequest(BaseModel):
-    raw_text: str = ""
-    image_base64: Optional[str] = None
+    raw_text: str = Field(default="", max_length=20000)
+    image_base64: Optional[str] = Field(default=None, max_length=7500000)
 
 
 class OcrNormalizeResponse(BaseModel):
@@ -313,7 +313,7 @@ class OcrNormalizeResponse(BaseModel):
 
 
 class OcrEnhanceRequest(BaseModel):
-    image_base64: str
+    image_base64: str = Field(..., min_length=1, max_length=7500000)
 
 
 class OcrEnhanceResponse(BaseModel):
@@ -332,7 +332,7 @@ class BarcodeLookupResponse(BaseModel):
 
 
 class BarcodeRegisterRequest(BaseModel):
-    barcode: str
-    product_name: Optional[str] = None
-    brands: Optional[str] = None
-    raw_text: str
+    barcode: str = Field(..., min_length=1, max_length=64)
+    product_name: Optional[str] = Field(default=None, max_length=200)
+    brands: Optional[str] = Field(default=None, max_length=200)
+    raw_text: str = Field(..., min_length=1, max_length=20000)

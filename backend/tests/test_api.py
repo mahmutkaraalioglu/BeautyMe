@@ -25,13 +25,22 @@ async def asgi_request(
     json_body: Optional[Dict[str, Any]] = None,
     auth_token: Optional[str] = None,
     extra_headers: Optional[Dict[str, str]] = None,
-) -> Tuple[int, Dict[str, Any]]:
+    raw_body: Optional[bytes] = None,
+    omit_content_length: bool = False,
+    return_headers: bool = False,
+) -> Any:
     """Invoke the FastAPI ASGI app directly in-process without TCP sockets."""
-    body_bytes = json.dumps(json_body).encode("utf-8") if json_body is not None else b""
+    if raw_body is not None:
+        body_bytes = raw_body
+    elif json_body is not None:
+        body_bytes = json.dumps(json_body).encode("utf-8")
+    else:
+        body_bytes = b""
     headers = [(b"host", b"testserver")]
-    if json_body is not None:
+    if json_body is not None or raw_body is not None:
         headers.append((b"content-type", b"application/json"))
-        headers.append((b"content-length", str(len(body_bytes)).encode("ascii")))
+        if not omit_content_length:
+            headers.append((b"content-length", str(len(body_bytes)).encode("ascii")))
     if auth_token:
         headers.append((b"authorization", f"Bearer {auth_token}".encode("ascii")))
     if extra_headers:
@@ -54,6 +63,7 @@ async def asgi_request(
 
     sent_request = False
     status_code = 500
+    response_headers: Dict[str, str] = {}
     response_chunks = []
     done_event = asyncio.Event()
 
@@ -69,6 +79,8 @@ async def asgi_request(
         nonlocal status_code
         if message["type"] == "http.response.start":
             status_code = message["status"]
+            for hk, hv in message.get("headers", []):
+                response_headers[hk.decode("latin1").lower()] = hv.decode("latin1")
         elif message["type"] == "http.response.body":
             response_chunks.append(message.get("body", b""))
             if not message.get("more_body", False):
@@ -80,6 +92,8 @@ async def asgi_request(
         payload = json.loads(raw.decode("utf-8"))
     except Exception:
         payload = {"_raw_text": raw.decode("utf-8", errors="replace")}
+    if return_headers:
+        return status_code, payload, response_headers
     return status_code, payload
 
 
@@ -88,13 +102,20 @@ async def main() -> None:
     state.load()
     print(f"Loaded {len(state.bundles)} models in {time.time() - t_load:.2f}s")
 
-    st, health = await asgi_request("GET", "/api/v1/health")
+    st, health, health_headers = await asgi_request(
+        "GET", "/api/v1/health", return_headers=True
+    )
     print("HEALTH:", st, health)
     assert st == 200
     assert health["status"] == "healthy"
     assert health["models_loaded"] == 12
     assert health["cosing_entries_count"] == 24074
     assert health["products_count"] >= 23000
+    assert health_headers.get("x-content-type-options") == "nosniff"
+    assert health_headers.get("x-frame-options") == "DENY"
+    assert health_headers.get("referrer-policy") == "no-referrer"
+    assert health_headers.get("x-permitted-cross-domain-policies") == "none"
+    assert "camera=(self)" in health_headers.get("permissions-policy", "")
 
     # Catalog search (23k products)
     st, prod_res = await asgi_request(
@@ -130,6 +151,7 @@ async def main() -> None:
         },
     )
     assert st == 200 and reg["token"]
+    old_session_token = reg["token"]
 
     st, login_email = await asgi_request(
         "POST",
@@ -240,6 +262,12 @@ async def main() -> None:
     )
     assert st_pw_ok == 200
 
+    # Password change must revoke other active sessions while keeping the current session
+    st_old_sess, _ = await asgi_request("GET", "/api/v1/auth/me", auth_token=old_session_token)
+    assert st_old_sess == 401
+    st_cur_sess, _ = await asgi_request("GET", "/api/v1/auth/me", auth_token=token)
+    assert st_cur_sess == 200
+
     st_clr, clr_res = await asgi_request(
         "DELETE", "/api/v1/history", auth_token=token
     )
@@ -289,13 +317,70 @@ async def main() -> None:
     finally:
         os.environ.pop("COSMETICXAI_APP_KEY", None)
 
-    # Image proxy SSRF protection: reject any host other than images.openbeautyfacts.org
-    st_ssrf, err_ssrf = await asgi_request(
-        "GET",
-        "/api/v1/products/image-proxy",
-        query_string="url=https://evil.example.com/payload.jpg",
+    # Chunked body-size enforcement (no Content-Length header, > 6 MB raw payload -> 413)
+    st_chunk_big, err_chunk413 = await asgi_request(
+        "POST",
+        "/api/v1/analyze",
+        raw_body=b"x" * (6 * 1024 * 1024 + 64),
+        omit_content_length=True,
     )
-    assert st_ssrf == 400 and err_ssrf["error_code"] == "INVALID_IMAGE_HOST"
+    assert st_chunk_big == 413 and err_chunk413["error_code"] == "PAYLOAD_TOO_LARGE"
+
+    # Shared demo account protection: cannot delete or change password
+    st_demo, demo_res = await asgi_request("POST", "/api/v1/auth/demo")
+    assert st_demo == 200 and demo_res["token"]
+    demo_tok = demo_res["token"]
+    st_demo_del, err_demo_del = await asgi_request(
+        "DELETE", "/api/v1/auth/account", auth_token=demo_tok
+    )
+    assert st_demo_del == 403 and err_demo_del["error_code"] == "DEMO_ACCOUNT_PROTECTED"
+    st_demo_pw, err_demo_pw = await asgi_request(
+        "POST",
+        "/api/v1/auth/change-password",
+        auth_token=demo_tok,
+        json_body={"current_password": "cosmeticxai_demo", "new_password": "NewStrong1!"},
+    )
+    assert st_demo_pw == 403 and err_demo_pw["error_code"] == "DEMO_ACCOUNT_PROTECTED"
+    await asgi_request("POST", "/api/v1/auth/logout", auth_token=demo_tok)
+
+    # Verified catalog barcode overwrite protection (catalog poisoning prevention)
+    first_catalog_barcode = prod_res["results"][0]["barcode"]
+    st_poison, err_poison = await asgi_request(
+        "POST",
+        "/api/v1/barcode/register",
+        json_body={
+            "barcode": first_catalog_barcode,
+            "product_name": "Spoofed",
+            "raw_text": "Aqua, Glycerin",
+        },
+    )
+    assert st_poison == 409 and err_poison["error_code"] == "BARCODE_PROTECTED"
+
+    # OCR image enhance error sanitization (rejects invalid base64 without leaking tracebacks)
+    st_bad_img, err_bad_img = await asgi_request(
+        "POST",
+        "/api/v1/ocr/enhance",
+        json_body={"image_base64": "not-valid-base64!!!"},
+    )
+    assert st_bad_img == 400 and err_bad_img["error_code"] == "IMAGE_ENHANCE_ERROR"
+    assert "Traceback" not in err_bad_img["detail"]
+
+    # Image proxy SSRF & parser-ambiguity protection: reject any host/port/userinfo/traversal trick
+    for bad_proxy_url in (
+        "https://evil.example.com/payload.jpg",
+        "http://images.openbeautyfacts.org/images/products/test.jpg",
+        "https://images.openbeautyfacts.org@evil.example.com/payload.jpg",
+        "https://images.openbeautyfacts.org.evil.example.com/payload.jpg",
+        "https://images.openbeautyfacts.org:8443/images/products/test.jpg",
+        "https://images.openbeautyfacts.org/../../etc/passwd",
+        "https://images.openbeautyfacts.org/%5c@evil.example.com/a.jpg".replace("%5c", "\\"),
+    ):
+        st_ssrf, err_ssrf = await asgi_request(
+            "GET",
+            "/api/v1/products/image-proxy",
+            query_string=f"url={bad_proxy_url}",
+        )
+        assert st_ssrf == 400 and err_ssrf["error_code"] == "INVALID_IMAGE_HOST", bad_proxy_url
 
     # Web / iOS Safari PWA root check (when compiled web_dist or build/web exists)
     web_dist_index = BACKEND_DIR / "web_dist" / "index.html"

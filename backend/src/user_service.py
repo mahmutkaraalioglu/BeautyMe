@@ -303,10 +303,24 @@ def _row_to_user(user_row: sqlite3.Row) -> Dict[str, Any]:
     }
 
 
+def _extract_bearer_token(auth_header: Optional[str]) -> Optional[str]:
+    if not auth_header:
+        return None
+    parts = auth_header.strip().split(" ", 1)
+    token = (
+        parts[1].strip()
+        if len(parts) == 2 and parts[0].lower() == "bearer"
+        else auth_header.strip()
+    )
+    return token or None
+
+
 def _create_session(conn: sqlite3.Connection, user_id: int) -> str:
     token = secrets.token_urlsafe(32)
     now = datetime.now(timezone.utc).replace(microsecond=0)
     expires = now + timedelta(days=90)
+    # Periodically prune expired tokens so user_sessions stays clean
+    conn.execute("DELETE FROM user_sessions WHERE expires_at < ?", (now.isoformat(),))
     conn.execute(
         "INSERT INTO user_sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
         (token, user_id, now.isoformat(), expires.isoformat()),
@@ -455,7 +469,7 @@ def login_or_create_demo_user(conn: sqlite3.Connection) -> Dict[str, Any]:
                 demo_username,
                 "zeynep@cosmeticxai.app",
                 "Zeynep Kaya (Demo)",
-                _hash_password("cosmeticxai_demo"),
+                _hash_password(secrets.token_urlsafe(24)),
                 now,
             ),
         )
@@ -543,17 +557,28 @@ def change_user_password(
     user_id: int,
     current_password: str,
     new_password: str,
+    current_auth_header: Optional[str] = None,
 ) -> Optional[str]:
-    """Verify current password, enforce strong password policy, and update hash."""
+    """Verify current password, enforce strong password policy, update hash, and revoke other sessions."""
     user_row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     if user_row is None:
         return "USER_NOT_FOUND"
+    if bool(user_row["is_demo"]):
+        return "DEMO_ACCOUNT_PROTECTED"
     if not _verify_password(current_password, user_row["password_hash"]):
         return "INVALID_CURRENT_PASSWORD"
     if not _is_strong_password(new_password):
         return "PASSWORD_WEAK"
     new_hash = _hash_password(new_password)
     conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (new_hash, user_id))
+    keep_token = _extract_bearer_token(current_auth_header)
+    if keep_token:
+        conn.execute(
+            "DELETE FROM user_sessions WHERE user_id = ? AND token != ?",
+            (user_id, keep_token),
+        )
+    else:
+        conn.execute("DELETE FROM user_sessions WHERE user_id = ?", (user_id,))
     conn.commit()
     return None
 
@@ -573,9 +598,10 @@ def delete_user_account(
     user_row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     if user_row is None:
         return "USER_NOT_FOUND"
-    if not bool(user_row["is_demo"]):
-        if not password or not _verify_password(password, user_row["password_hash"]):
-            return "INVALID_CURRENT_PASSWORD"
+    if bool(user_row["is_demo"]):
+        return "DEMO_ACCOUNT_PROTECTED"
+    if not password or not _verify_password(password, user_row["password_hash"]):
+        return "INVALID_CURRENT_PASSWORD"
 
     conn.execute("DELETE FROM user_sessions WHERE user_id = ?", (user_id,))
     conn.execute("DELETE FROM user_scans WHERE user_id = ?", (user_id,))

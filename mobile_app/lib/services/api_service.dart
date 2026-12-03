@@ -571,8 +571,9 @@ class ApiService {
     );
 
     try {
-      final response =
-          await _client.get(uri).timeout(ApiConstants.connectTimeout);
+      final response = await _client
+          .get(uri, headers: _headers())
+          .timeout(ApiConstants.connectTimeout);
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         final rawResults = data['results'] as List<dynamic>? ?? [];
@@ -616,8 +617,9 @@ class ApiService {
 
     final uri = Uri.parse('$baseUrl/barcode/${Uri.encodeComponent(clean)}');
     try {
-      final response =
-          await _client.get(uri).timeout(ApiConstants.connectTimeout);
+      final response = await _client
+          .get(uri, headers: _headers())
+          .timeout(ApiConstants.connectTimeout);
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         return BarcodeLookupResult.fromJson(data);

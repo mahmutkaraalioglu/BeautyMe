@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
 import cv2
 import joblib
@@ -113,6 +114,17 @@ PRED_CACHE_PATH = MODELS_DIR / "prediction_cache.joblib"
 SQLITE_PATH = BACKEND_DIR / "data" / "processed" / "cosing_dictionary.sqlite"
 
 MAX_INGREDIENTS = 200
+MAX_MOL_CACHE_ENTRIES = 4000
+MAX_PROXY_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB cap for upstream product photos
+MAX_UPLOAD_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB decoded image cap for OCR endpoints
+MAX_IMAGE_DIMENSION = 3200
+ALLOWED_PROXY_HOSTS = frozenset({"images.openbeautyfacts.org"})
+ALLOWED_PROXY_CONTENT_TYPES = frozenset(
+    {"image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/avif"}
+)
+
+# Guard against Pillow decompression bombs on user-uploaded label images
+Image.MAX_IMAGE_PIXELS = 25_000_000
 DISCLAIMER_TEXT = (
     "Predictions are based on in vitro Tox21 cellular assays for informational "
     "screening only and do not constitute medical or regulatory safety approval."
@@ -253,10 +265,17 @@ app = FastAPI(
     openapi_url=None if PUBLIC_MODE else "/openapi.json",
 )
 
+_raw_origins = os.environ.get("COSMETICXAI_ALLOWED_ORIGINS", "").strip()
+ALLOWED_CORS_ORIGINS = (
+    [o.strip() for o in _raw_origins.split(",") if o.strip()]
+    if _raw_origins
+    else ["*"]
+)
+
 app.add_middleware(SecurityMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_CORS_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-App-Key"],
@@ -367,6 +386,8 @@ def predict_and_explain_smiles(
         "applicability_domain": ApplicabilityDomainInfo(**ad_info),
         "predictions": predictions,
     }
+    if len(state.mol_cache) >= MAX_MOL_CACHE_ENTRIES:
+        state.mol_cache.pop(next(iter(state.mol_cache)))
     state.mol_cache[cache_key] = result
     return result
 
@@ -510,7 +531,7 @@ def _run_analysis_pipeline(
             raise ApiError(
                 500,
                 "MODEL_INFERENCE_ERROR",
-                f"Inference error for {entry['inci_name']}: {exc}",
+                f"Inference error while processing {entry['inci_name']}.",
             ) from exc
 
         analyzed_count += 1
@@ -724,7 +745,14 @@ async def change_password(
             user_id=user["id"],
             current_password=payload.current_password,
             new_password=payload.new_password,
+            current_auth_header=authorization,
         )
+        if err == "DEMO_ACCOUNT_PROTECTED":
+            raise ApiError(
+                403,
+                "DEMO_ACCOUNT_PROTECTED",
+                "Demo account password cannot be modified.",
+            )
         if err == "INVALID_CURRENT_PASSWORD":
             raise ApiError(400, "INVALID_CURRENT_PASSWORD", "Current password is incorrect.")
         if err == "PASSWORD_WEAK":
@@ -751,6 +779,12 @@ async def delete_account(
             user_id=user["id"],
             password=payload.password if payload else None,
         )
+        if err == "DEMO_ACCOUNT_PROTECTED":
+            raise ApiError(
+                403,
+                "DEMO_ACCOUNT_PROTECTED",
+                "Shared demo account cannot be deleted.",
+            )
         if err == "INVALID_CURRENT_PASSWORD":
             raise ApiError(400, "INVALID_CURRENT_PASSWORD", "Password confirmation is incorrect.")
         return {"deleted": True}
@@ -826,12 +860,29 @@ async def catalog_search(
         conn.close()
 
 
+def _validate_proxy_image_url(raw_url: str) -> str:
+    """Strictly validate an Open Beauty Facts image URL against SSRF & parser ambiguities."""
+    clean_url = raw_url.strip()
+    if any(ch in clean_url for ch in ("\\", "\r", "\n", "\t", "\x00")):
+        raise ApiError(400, "INVALID_IMAGE_HOST", "Only Open Beauty Facts image URLs are allowed.")
+    parsed = urlparse(clean_url)
+    if (
+        parsed.scheme != "https"
+        or (parsed.hostname or "").lower() not in ALLOWED_PROXY_HOSTS
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.port is not None
+        or not parsed.path.startswith("/")
+        or ".." in parsed.path
+    ):
+        raise ApiError(400, "INVALID_IMAGE_HOST", "Only Open Beauty Facts image URLs are allowed.")
+    return clean_url
+
+
 @router.get("/products/image-proxy")
 async def proxy_product_image(url: str = Query(..., min_length=10, max_length=600)) -> Response:
     """Safely proxy Open Beauty Facts product photos for Web/iOS Safari PWA (strict host allowlist)."""
-    clean_url = url.strip()
-    if not clean_url.startswith("https://images.openbeautyfacts.org/"):
-        raise ApiError(400, "INVALID_IMAGE_HOST", "Only Open Beauty Facts image URLs are allowed.")
+    clean_url = _validate_proxy_image_url(url)
 
     if clean_url in state.product_img_cache:
         img_bytes, content_type = state.product_img_cache[clean_url]
@@ -842,28 +893,51 @@ async def proxy_product_image(url: str = Query(..., min_length=10, max_length=60
         )
 
     try:
-        resp = requests.get(
+        with requests.get(
             clean_url,
             headers={"User-Agent": "CosmeticXAI/1.0 (Web PWA; Capstone Project)"},
             timeout=6.0,
-        )
-        if resp.status_code != 200 or not resp.content:
+            allow_redirects=False,
+            stream=True,
+        ) as resp:
+            if resp.status_code != 200:
+                raise ApiError(404, "IMAGE_NOT_FOUND", "Product image could not be fetched.")
+            ctype = resp.headers.get("content-type", "image/jpeg").split(";")[0].strip().lower()
+            if ctype not in ALLOWED_PROXY_CONTENT_TYPES:
+                raise ApiError(400, "INVALID_IMAGE_CONTENT", "Upstream did not return a supported raster image.")
+
+            cl_str = resp.headers.get("content-length")
+            if cl_str and cl_str.isdigit() and int(cl_str) > MAX_PROXY_IMAGE_BYTES:
+                raise ApiError(413, "IMAGE_TOO_LARGE", "Upstream product image exceeds size limit.")
+
+            chunks: List[bytes] = []
+            total = 0
+            for chunk in resp.iter_content(chunk_size=65536):
+                if not chunk:
+                    continue
+                total += len(chunk)
+                if total > MAX_PROXY_IMAGE_BYTES:
+                    raise ApiError(413, "IMAGE_TOO_LARGE", "Upstream product image exceeds size limit.")
+                chunks.append(chunk)
+            content = b"".join(chunks)
+
+        if not content:
             raise ApiError(404, "IMAGE_NOT_FOUND", "Product image could not be fetched.")
-        ctype = resp.headers.get("content-type", "image/jpeg").split(";")[0].strip()
-        if not ctype.startswith("image/"):
-            raise ApiError(400, "INVALID_IMAGE_CONTENT", "Upstream did not return an image.")
         if len(state.product_img_cache) >= 600:
             state.product_img_cache.clear()
-        state.product_img_cache[clean_url] = (resp.content, ctype)
+        state.product_img_cache[clean_url] = (content, ctype)
         return Response(
-            content=resp.content,
+            content=content,
             media_type=ctype,
-            headers={"Cache-Control": "public, max-age=86400"},
+            headers={
+                "Cache-Control": "public, max-age=86400",
+                "Content-Disposition": "inline",
+            },
         )
     except ApiError:
         raise
     except Exception as exc:
-        raise ApiError(502, "IMAGE_PROXY_ERROR", f"Upstream image fetch failed: {exc}") from exc
+        raise ApiError(502, "IMAGE_PROXY_ERROR", "Upstream image fetch failed.") from exc
 
 
 @router.get("/products/categories", response_model=ProductCategoriesResponse)
@@ -1068,13 +1142,30 @@ def _extract_rapidocr_text(img_pil: Image.Image) -> str:
     return "\n".join(lines)
 
 
+def _decode_safe_image(b64_payload: str) -> Image.Image:
+    """Decode base64 image with strict byte & pixel limits (blocks decompression bombs)."""
+    raw_bytes = base64.b64decode(b64_payload, validate=True)
+    if not raw_bytes or len(raw_bytes) > MAX_UPLOAD_IMAGE_BYTES:
+        raise ValueError("Image exceeds 5 MB limit.")
+    img = Image.open(io.BytesIO(raw_bytes))
+    img = ImageOps.exif_transpose(img)
+    w, h = img.size
+    if w <= 0 or h <= 0 or (w * h) > 25_000_000:
+        raise ValueError("Image resolution exceeds safe limits.")
+    if max(w, h) > MAX_IMAGE_DIMENSION:
+        scale = MAX_IMAGE_DIMENSION / float(max(w, h))
+        img = img.resize(
+            (max(1, int(w * scale)), max(1, int(h * scale))),
+            resample=Image.Resampling.LANCZOS,
+        )
+    return img
+
+
 @router.post("/ocr/enhance", response_model=OcrEnhanceResponse)
 async def enhance_ocr_image(payload: OcrEnhanceRequest) -> OcrEnhanceResponse:
     """Enhance a cropped cosmetic label image using local CLAHE (preserving curved highlights/shadows)."""
     try:
-        raw_bytes = base64.b64decode(payload.image_base64)
-        img = Image.open(io.BytesIO(raw_bytes))
-        img = ImageOps.exif_transpose(img)
+        img = _decode_safe_image(payload.image_base64)
 
         w, h = img.size
         if w < 1400 and w > 0:
@@ -1090,7 +1181,7 @@ async def enhance_ocr_image(payload: OcrEnhanceRequest) -> OcrEnhanceResponse:
         encoded = base64.b64encode(out_buf.getvalue()).decode("ascii")
         return OcrEnhanceResponse(image_base64=encoded)
     except Exception as exc:
-        raise ApiError(400, "IMAGE_ENHANCE_ERROR", f"Failed to enhance image: {exc}") from exc
+        raise ApiError(400, "IMAGE_ENHANCE_ERROR", "Failed to process the uploaded image.") from exc
 
 
 @router.get("/barcode/{code}", response_model=BarcodeLookupResponse)
@@ -1204,7 +1295,7 @@ async def lookup_barcode(code: str) -> BarcodeLookupResponse:
             try:
                 conn_save.execute(
                     """
-                    INSERT OR REPLACE INTO product_barcodes (barcode, product_name, brands, ingredients_text, source)
+                    INSERT OR IGNORE INTO product_barcodes (barcode, product_name, brands, ingredients_text, source)
                     VALUES (?, ?, ?, ?, ?)
                     """,
                     (
@@ -1249,19 +1340,45 @@ async def register_barcode(payload: BarcodeRegisterRequest) -> BarcodeLookupResp
 
     conn = _get_db_conn()
     try:
-        conn.execute(
-            """
-            INSERT OR REPLACE INTO product_barcodes (barcode, product_name, brands, ingredients_text, source)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                clean_code,
-                payload.product_name or "Kaydedilen Ürün",
-                payload.brands,
-                norm_text,
-                "User / Local DB",
-            ),
-        )
+        existing = conn.execute(
+            "SELECT source FROM product_barcodes WHERE barcode = ?",
+            (clean_code,),
+        ).fetchone()
+        if existing is not None and (existing["source"] or "") != "User / Local DB":
+            raise ApiError(
+                409,
+                "BARCODE_PROTECTED",
+                "Verified catalog barcode entries cannot be overwritten.",
+            )
+
+        if existing is None:
+            conn.execute(
+                """
+                INSERT INTO product_barcodes (barcode, product_name, brands, ingredients_text, source)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    clean_code,
+                    payload.product_name or "Kaydedilen Ürün",
+                    payload.brands,
+                    norm_text,
+                    "User / Local DB",
+                ),
+            )
+        else:
+            conn.execute(
+                """
+                UPDATE product_barcodes
+                SET product_name = ?, brands = ?, ingredients_text = ?
+                WHERE barcode = ? AND source = 'User / Local DB'
+                """,
+                (
+                    payload.product_name or "Kaydedilen Ürün",
+                    payload.brands,
+                    norm_text,
+                    clean_code,
+                ),
+            )
         conn.commit()
     finally:
         conn.close()
@@ -1291,8 +1408,7 @@ async def normalize_ocr_text(payload: OcrNormalizeRequest) -> OcrNormalizeRespon
 
     if payload.image_base64:
         try:
-            raw_bytes = base64.b64decode(payload.image_base64)
-            img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw_bytes)))
+            img = _decode_safe_image(payload.image_base64)
             rapid_raw = _extract_rapidocr_text(img)
             if rapid_raw:
                 for orig, inci in state.ocr_matcher.resolve_tokens(

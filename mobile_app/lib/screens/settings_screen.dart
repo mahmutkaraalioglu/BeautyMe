@@ -71,6 +71,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 10),
                 TextField(
                   controller: keyCtrl,
+                  obscureText: true,
                   decoration: InputDecoration(
                     labelText: s.tr
                         ? 'Uygulama Anahtarı (İsteğe Bağlı)'
@@ -649,22 +650,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: AppTheme.textMuted(context)),
                     onTap: _confirmClearHistory,
                   ),
-                  ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.delete_forever_outlined,
-                        color: dangerColor, size: 20),
-                    title: Text(
-                      s.deleteAccountTitle,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: dangerColor,
+                  if (!(auth.user?.isDemo ?? false))
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(Icons.delete_forever_outlined,
+                          color: dangerColor, size: 20),
+                      title: Text(
+                        s.deleteAccountTitle,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: dangerColor,
+                        ),
                       ),
+                      trailing:
+                          Icon(Icons.chevron_right_rounded, color: dangerColor),
+                      onTap: _confirmDeleteAccount,
                     ),
-                    trailing:
-                        Icon(Icons.chevron_right_rounded, color: dangerColor),
-                    onTap: _confirmDeleteAccount,
-                  ),
                 ],
               ],
             ),
