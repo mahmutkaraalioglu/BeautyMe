@@ -1,0 +1,1 @@
+"""CosmeticXAI FastAPI service package."""

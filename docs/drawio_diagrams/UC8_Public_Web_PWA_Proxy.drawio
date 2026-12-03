@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.0">
+  <diagram id="UC8_Public_Web_PWA_Proxy" name="UC-8: Public HTTPS Web / iOS Safari PWA ">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="10" value="UC-8: Public HTTPS Web / iOS Safari PWA Access &amp; SSRF-Safe Image Proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;fontColor=#FFFFFF;fontStyle=1;fontSize=14;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1070" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="iOS / Web User&amp;#xa;(Safari/Chrome)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#FCE4ED;strokeColor=#C44D75;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Cloudflare /&amp;#xa;HF Spaces HTTPS" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="270" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Security&amp;#xa;Middleware" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="480" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="FastAPI Static&amp;#xa;&amp; Image Proxy" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="690" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Open Beauty&amp;#xa;Facts CDN" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="900" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="1. Open public HTTPS URL in iPhone Safari (or Add to Home Screen PWA)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="148" as="sourcePoint" />
+            <mxPoint x="350" y="148" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="2. Forward HTTPS request to local/container FastAPI (PUBLIC_MODE=1)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="350" y="200" as="sourcePoint" />
+            <mxPoint x="560" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="3. Inject security headers (Permissions-Policy: camera=(self), nosniff, DENY)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="252" as="sourcePoint" />
+            <mxPoint x="770" y="252" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="4. Serve compiled Flutter Web PWA (backend/web_dist/index.html + assets)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="304" as="sourcePoint" />
+            <mxPoint x="140" y="304" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="5. Flutter auto-detects same-origin baseUrl (${Uri.base.origin}/api/v1)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="356" as="sourcePoint" />
+            <mxPoint x="560" y="356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="6. Request catalog thumbnail: GET /api/v1/products/image-proxy?url=https://images.openbeautyfacts.org/..." style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="408" as="sourcePoint" />
+            <mxPoint x="770" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="7. Strict host allowlist check (reject non-OBF hosts with 400 INVALID_IMAGE_HOST)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="460" as="sourcePoint" />
+            <mxPoint x="770" y="484" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="815" y="460" />
+              <mxPoint x="815" y="484" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="8. Fetch image with custom User-Agent (bypass 403) &amp; cache up to 600 items" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="512" as="sourcePoint" />
+            <mxPoint x="980" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="9. Image bytes (image/jpeg or image/png)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="564" as="sourcePoint" />
+            <mxPoint x="770" y="564" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="10. Stream cached product image cleanly inside Safari / Chrome PWA" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="616" as="sourcePoint" />
+            <mxPoint x="140" y="616" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

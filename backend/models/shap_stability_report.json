@@ -1,0 +1,74 @@
+{
+  "NR-AR": {
+    "model_name": "XGBoost",
+    "spearman_rho_split_halves": 0.9288,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-AR-LBD": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7802,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-AhR": {
+    "model_name": "XGBoost",
+    "spearman_rho_split_halves": 0.9141,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-Aromatase": {
+    "model_name": "XGBoost",
+    "spearman_rho_split_halves": 0.8984,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-ER": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7967,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-ER-LBD": {
+    "model_name": "XGBoost",
+    "spearman_rho_split_halves": 0.9337,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "NR-PPAR-gamma": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7602,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "SR-ARE": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7438,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "SR-ATAD5": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7711,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "SR-HSE": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7604,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "SR-MMP": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7797,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  },
+  "SR-p53": {
+    "model_name": "RandomForest",
+    "spearman_rho_split_halves": 0.7375,
+    "p_value": 0.0,
+    "meets_0_70_target": true
+  }
+}

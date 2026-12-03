@@ -1,0 +1,44 @@
+{
+  "XGBoost_vs_RandomForest": {
+    "test_pr_auc": {
+      "mean_diff": -0.012972347336040491,
+      "statistic": 17.0,
+      "p_value": 0.09228515625,
+      "significant_at_0_05": false
+    },
+    "test_roc_auc": {
+      "mean_diff": -0.009886629159686319,
+      "statistic": 9.0,
+      "p_value": 0.01611328125,
+      "significant_at_0_05": true
+    }
+  },
+  "XGBoost_vs_LogisticRegression": {
+    "test_pr_auc": {
+      "mean_diff": 0.20573492215896064,
+      "statistic": 0.0,
+      "p_value": 0.00048828125,
+      "significant_at_0_05": true
+    },
+    "test_roc_auc": {
+      "mean_diff": 0.11240630639403071,
+      "statistic": 0.0,
+      "p_value": 0.00048828125,
+      "significant_at_0_05": true
+    }
+  },
+  "RandomForest_vs_LogisticRegression": {
+    "test_pr_auc": {
+      "mean_diff": 0.2187072694950012,
+      "statistic": 0.0,
+      "p_value": 0.00048828125,
+      "significant_at_0_05": true
+    },
+    "test_roc_auc": {
+      "mean_diff": 0.12229293555371705,
+      "statistic": 0.0,
+      "p_value": 0.00048828125,
+      "significant_at_0_05": true
+    }
+  }
+}

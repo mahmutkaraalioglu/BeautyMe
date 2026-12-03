@@ -1,0 +1,614 @@
+{
+  "NR-AR": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 691,
+      "roc_auc": 0.9034,
+      "balanced_accuracy": 0.8781
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9899,
+      "n_samples": 684,
+      "roc_auc": 0.9029,
+      "balanced_accuracy": 0.878
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9696,
+      "n_samples": 670,
+      "roc_auc": 0.9037,
+      "balanced_accuracy": 0.878
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9103,
+      "n_samples": 629,
+      "roc_auc": 0.9043,
+      "balanced_accuracy": 0.8851
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8148,
+      "n_samples": 563,
+      "roc_auc": 0.9041,
+      "balanced_accuracy": 0.8848
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.712,
+      "n_samples": 492,
+      "roc_auc": 0.9071,
+      "balanced_accuracy": 0.892
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5065,
+      "n_samples": 350,
+      "roc_auc": 0.9324,
+      "balanced_accuracy": 0.9058
+    }
+  ],
+  "NR-AR-LBD": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 630,
+      "roc_auc": 0.9067,
+      "balanced_accuracy": 0.8994
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9905,
+      "n_samples": 624,
+      "roc_auc": 0.9064,
+      "balanced_accuracy": 0.8993
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.973,
+      "n_samples": 613,
+      "roc_auc": 0.9071,
+      "balanced_accuracy": 0.8993
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9175,
+      "n_samples": 578,
+      "roc_auc": 0.9087,
+      "balanced_accuracy": 0.8991
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8175,
+      "n_samples": 515,
+      "roc_auc": 0.9218,
+      "balanced_accuracy": 0.9068
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7143,
+      "n_samples": 450,
+      "roc_auc": 0.93,
+      "balanced_accuracy": 0.9146
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5111,
+      "n_samples": 322,
+      "roc_auc": 0.9463,
+      "balanced_accuracy": 0.9355
+    }
+  ],
+  "NR-AhR": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 614,
+      "roc_auc": 0.8919,
+      "balanced_accuracy": 0.7801
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9886,
+      "n_samples": 607,
+      "roc_auc": 0.8988,
+      "balanced_accuracy": 0.7834
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9707,
+      "n_samples": 596,
+      "roc_auc": 0.8975,
+      "balanced_accuracy": 0.7825
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9121,
+      "n_samples": 560,
+      "roc_auc": 0.8985,
+      "balanced_accuracy": 0.7812
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8143,
+      "n_samples": 500,
+      "roc_auc": 0.9016,
+      "balanced_accuracy": 0.7965
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7117,
+      "n_samples": 437,
+      "roc_auc": 0.9098,
+      "balanced_accuracy": 0.8041
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5195,
+      "n_samples": 319,
+      "roc_auc": 0.916,
+      "balanced_accuracy": 0.8005
+    }
+  ],
+  "NR-Aromatase": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 529,
+      "roc_auc": 0.8008,
+      "balanced_accuracy": 0.6789
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9905,
+      "n_samples": 524,
+      "roc_auc": 0.8095,
+      "balanced_accuracy": 0.6849
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9698,
+      "n_samples": 513,
+      "roc_auc": 0.8165,
+      "balanced_accuracy": 0.699
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.913,
+      "n_samples": 483,
+      "roc_auc": 0.8135,
+      "balanced_accuracy": 0.6991
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.811,
+      "n_samples": 429,
+      "roc_auc": 0.7918,
+      "balanced_accuracy": 0.6551
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7089,
+      "n_samples": 375,
+      "roc_auc": 0.7925,
+      "balanced_accuracy": 0.6486
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.4972,
+      "n_samples": 263,
+      "roc_auc": 0.8065,
+      "balanced_accuracy": 0.6677
+    }
+  ],
+  "NR-ER": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 599,
+      "roc_auc": 0.836,
+      "balanced_accuracy": 0.7614
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9883,
+      "n_samples": 592,
+      "roc_auc": 0.8346,
+      "balanced_accuracy": 0.761
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9716,
+      "n_samples": 582,
+      "roc_auc": 0.8338,
+      "balanced_accuracy": 0.7604
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9132,
+      "n_samples": 547,
+      "roc_auc": 0.8392,
+      "balanced_accuracy": 0.7686
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.818,
+      "n_samples": 490,
+      "roc_auc": 0.8503,
+      "balanced_accuracy": 0.7843
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7162,
+      "n_samples": 429,
+      "roc_auc": 0.8652,
+      "balanced_accuracy": 0.8044
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5142,
+      "n_samples": 308,
+      "roc_auc": 0.8921,
+      "balanced_accuracy": 0.8343
+    }
+  ],
+  "NR-ER-LBD": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 656,
+      "roc_auc": 0.8942,
+      "balanced_accuracy": 0.8179
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9909,
+      "n_samples": 650,
+      "roc_auc": 0.8941,
+      "balanced_accuracy": 0.8177
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9726,
+      "n_samples": 638,
+      "roc_auc": 0.8932,
+      "balanced_accuracy": 0.8174
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9146,
+      "n_samples": 600,
+      "roc_auc": 0.8962,
+      "balanced_accuracy": 0.8245
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8171,
+      "n_samples": 536,
+      "roc_auc": 0.9239,
+      "balanced_accuracy": 0.8503
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7104,
+      "n_samples": 466,
+      "roc_auc": 0.9344,
+      "balanced_accuracy": 0.8597
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.503,
+      "n_samples": 330,
+      "roc_auc": 0.9658,
+      "balanced_accuracy": 0.8825
+    }
+  ],
+  "NR-PPAR-gamma": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 609,
+      "roc_auc": 0.8403,
+      "balanced_accuracy": 0.6607
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9918,
+      "n_samples": 604,
+      "roc_auc": 0.8402,
+      "balanced_accuracy": 0.6606
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9787,
+      "n_samples": 596,
+      "roc_auc": 0.8403,
+      "balanced_accuracy": 0.6605
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9245,
+      "n_samples": 563,
+      "roc_auc": 0.8381,
+      "balanced_accuracy": 0.6684
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8227,
+      "n_samples": 501,
+      "roc_auc": 0.8265,
+      "balanced_accuracy": 0.6517
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7225,
+      "n_samples": 440,
+      "roc_auc": 0.8193,
+      "balanced_accuracy": 0.6804
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5205,
+      "n_samples": 317,
+      "roc_auc": 0.8479,
+      "balanced_accuracy": 0.7419
+    }
+  ],
+  "SR-ARE": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 526,
+      "roc_auc": 0.8446,
+      "balanced_accuracy": 0.7727
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9905,
+      "n_samples": 521,
+      "roc_auc": 0.8446,
+      "balanced_accuracy": 0.7736
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9772,
+      "n_samples": 514,
+      "roc_auc": 0.8439,
+      "balanced_accuracy": 0.7759
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9259,
+      "n_samples": 487,
+      "roc_auc": 0.8447,
+      "balanced_accuracy": 0.78
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8232,
+      "n_samples": 433,
+      "roc_auc": 0.8415,
+      "balanced_accuracy": 0.7659
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7129,
+      "n_samples": 375,
+      "roc_auc": 0.8496,
+      "balanced_accuracy": 0.7876
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5019,
+      "n_samples": 264,
+      "roc_auc": 0.9125,
+      "balanced_accuracy": 0.8589
+    }
+  ],
+  "SR-ATAD5": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 677,
+      "roc_auc": 0.7464,
+      "balanced_accuracy": 0.6676
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9897,
+      "n_samples": 670,
+      "roc_auc": 0.7699,
+      "balanced_accuracy": 0.6769
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.969,
+      "n_samples": 656,
+      "roc_auc": 0.7914,
+      "balanced_accuracy": 0.6987
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9143,
+      "n_samples": 619,
+      "roc_auc": 0.8076,
+      "balanced_accuracy": 0.7427
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8154,
+      "n_samples": 552,
+      "roc_auc": 0.8366,
+      "balanced_accuracy": 0.7808
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7149,
+      "n_samples": 484,
+      "roc_auc": 0.8427,
+      "balanced_accuracy": 0.8047
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5037,
+      "n_samples": 341,
+      "roc_auc": 0.8548,
+      "balanced_accuracy": 0.7894
+    }
+  ],
+  "SR-HSE": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 604,
+      "roc_auc": 0.7266,
+      "balanced_accuracy": 0.6194
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9901,
+      "n_samples": 598,
+      "roc_auc": 0.7231,
+      "balanced_accuracy": 0.6122
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9735,
+      "n_samples": 588,
+      "roc_auc": 0.7211,
+      "balanced_accuracy": 0.6048
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9222,
+      "n_samples": 557,
+      "roc_auc": 0.7265,
+      "balanced_accuracy": 0.6044
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8212,
+      "n_samples": 496,
+      "roc_auc": 0.7267,
+      "balanced_accuracy": 0.5996
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7136,
+      "n_samples": 431,
+      "roc_auc": 0.7508,
+      "balanced_accuracy": 0.6062
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.495,
+      "n_samples": 299,
+      "roc_auc": 0.7162,
+      "balanced_accuracy": 0.6179
+    }
+  ],
+  "SR-MMP": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 564,
+      "roc_auc": 0.9084,
+      "balanced_accuracy": 0.8344
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9876,
+      "n_samples": 557,
+      "roc_auc": 0.9071,
+      "balanced_accuracy": 0.8336
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.9699,
+      "n_samples": 547,
+      "roc_auc": 0.9056,
+      "balanced_accuracy": 0.8325
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9113,
+      "n_samples": 514,
+      "roc_auc": 0.9044,
+      "balanced_accuracy": 0.8265
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8245,
+      "n_samples": 465,
+      "roc_auc": 0.9033,
+      "balanced_accuracy": 0.8219
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7252,
+      "n_samples": 409,
+      "roc_auc": 0.9052,
+      "balanced_accuracy": 0.8138
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.516,
+      "n_samples": 291,
+      "roc_auc": 0.9079,
+      "balanced_accuracy": 0.8158
+    }
+  ],
+  "SR-p53": [
+    {
+      "tanimoto_threshold": 0.0,
+      "coverage": 1.0,
+      "n_samples": 644,
+      "roc_auc": 0.8225,
+      "balanced_accuracy": 0.7219
+    },
+    {
+      "tanimoto_threshold": 0.2,
+      "coverage": 0.9922,
+      "n_samples": 639,
+      "roc_auc": 0.8225,
+      "balanced_accuracy": 0.7215
+    },
+    {
+      "tanimoto_threshold": 0.25,
+      "coverage": 0.972,
+      "n_samples": 626,
+      "roc_auc": 0.8211,
+      "balanced_accuracy": 0.7278
+    },
+    {
+      "tanimoto_threshold": 0.3,
+      "coverage": 0.9146,
+      "n_samples": 589,
+      "roc_auc": 0.8248,
+      "balanced_accuracy": 0.7338
+    },
+    {
+      "tanimoto_threshold": 0.35,
+      "coverage": 0.8152,
+      "n_samples": 525,
+      "roc_auc": 0.8357,
+      "balanced_accuracy": 0.7675
+    },
+    {
+      "tanimoto_threshold": 0.4,
+      "coverage": 0.7127,
+      "n_samples": 459,
+      "roc_auc": 0.8687,
+      "balanced_accuracy": 0.7988
+    },
+    {
+      "tanimoto_threshold": 0.5,
+      "coverage": 0.5109,
+      "n_samples": 329,
+      "roc_auc": 0.8767,
+      "balanced_accuracy": 0.8082
+    }
+  ]
+}

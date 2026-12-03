@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.0">
+  <diagram id="UC7_Scan_History_Management" name="UC-7: Personal Scan History Retrieval, R">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="10" value="UC-7: Personal Scan History Retrieval, Reopening &amp; Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;fontColor=#FFFFFF;fontStyle=1;fontSize=14;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1070" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Consumer&amp;#xa;(Actor)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#FCE4ED;strokeColor=#C44D75;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Flutter App&amp;#xa;(History/Settings)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="270" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="FastAPI&amp;#xa;History Router" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="480" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="UserService&amp;#xa;(Scan History)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="690" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="SQLite DB&amp;#xa;(user_scans)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#EEF4FC;strokeColor=#2B548C;fontStyle=1;fontSize=12;size=46;" vertex="1" parent="1">
+          <mxGeometry x="900" y="70" width="160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="1. Open History screen from Hub Dashboard" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="148" as="sourcePoint" />
+            <mxPoint x="350" y="148" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="2. GET /api/v1/history?limit=40 (Authorization: Bearer token)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="350" y="200" as="sourcePoint" />
+            <mxPoint x="560" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="3. authenticate_token() &amp; list_user_scans(user_id)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="252" as="sourcePoint" />
+            <mxPoint x="770" y="252" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="4. SELECT id, product_name, score, verdict, is_favorite ORDER BY created_at DESC" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="304" as="sourcePoint" />
+            <mxPoint x="980" y="304" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="5. ScanHistoryListResponse rendered as searchable/favorite-filterable cards" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="356" as="sourcePoint" />
+            <mxPoint x="350" y="356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="6. Tap a historical scan card to inspect full stored analysis" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="408" as="sourcePoint" />
+            <mxPoint x="350" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="7. GET /api/v1/history/{scan_id}" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="350" y="460" as="sourcePoint" />
+            <mxPoint x="560" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="8. Fetch response_json verifying ownership (user_id match)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F447A;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="512" as="sourcePoint" />
+            <mxPoint x="980" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="9. ScanDetailResponse -&gt; load into AnalysisProvider &amp; open ResultsSummary" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="564" as="sourcePoint" />
+            <mxPoint x="350" y="564" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="alt [Favorite / Delete / Clear All]: PATCH /history/{id}/favorite, DELETE /history/{id}, or DELETE /history" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#D99B2D;fontStyle=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="602" width="1000" height="32" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

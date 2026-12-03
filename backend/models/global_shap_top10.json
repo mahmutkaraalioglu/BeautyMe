@@ -1,0 +1,626 @@
+{
+  "NR-AR": [
+    {
+      "feature": "fp_519",
+      "label": "Substructure Bit #519 (Present)",
+      "mean_abs_shap": 0.04595
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.00992
+    },
+    {
+      "feature": "fp_1436",
+      "label": "Substructure Bit #1436 (Present)",
+      "mean_abs_shap": 0.00878
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.008
+    },
+    {
+      "feature": "NumRotatableBonds",
+      "label": "Rotatable Bonds",
+      "mean_abs_shap": 0.00644
+    },
+    {
+      "feature": "fp_314",
+      "label": "Substructure Bit #314 (Present)",
+      "mean_abs_shap": 0.00637
+    },
+    {
+      "feature": "fp_1274",
+      "label": "Substructure Bit #1274 (Present)",
+      "mean_abs_shap": 0.00573
+    },
+    {
+      "feature": "fp_392",
+      "label": "Substructure Bit #392 (Present)",
+      "mean_abs_shap": 0.00483
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.00442
+    },
+    {
+      "feature": "fp_378",
+      "label": "Substructure Bit #378 (Present)",
+      "mean_abs_shap": 0.00346
+    }
+  ],
+  "NR-AR-LBD": [
+    {
+      "feature": "fp_519",
+      "label": "Substructure Bit #519 (Present)",
+      "mean_abs_shap": 0.00668
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00459
+    },
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.00356
+    },
+    {
+      "feature": "fp_1274",
+      "label": "Substructure Bit #1274 (Present)",
+      "mean_abs_shap": 0.00347
+    },
+    {
+      "feature": "fp_1060",
+      "label": "Substructure Bit #1060 (Present)",
+      "mean_abs_shap": 0.00339
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.00322
+    },
+    {
+      "feature": "fp_1199",
+      "label": "Substructure Bit #1199 (Present)",
+      "mean_abs_shap": 0.00314
+    },
+    {
+      "feature": "fp_84",
+      "label": "Substructure Bit #84 (Present)",
+      "mean_abs_shap": 0.00304
+    },
+    {
+      "feature": "fp_1917",
+      "label": "Substructure Bit #1917 (Present)",
+      "mean_abs_shap": 0.00293
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.00268
+    }
+  ],
+  "NR-AhR": [
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.04604
+    },
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.04297
+    },
+    {
+      "feature": "TPSA",
+      "label": "Topological Polar Surface Area",
+      "mean_abs_shap": 0.02715
+    },
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.02372
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.01907
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.01784
+    },
+    {
+      "feature": "fp_392",
+      "label": "Substructure Bit #392 (Present)",
+      "mean_abs_shap": 0.0139
+    },
+    {
+      "feature": "fp_389",
+      "label": "Substructure Bit #389 (Present)",
+      "mean_abs_shap": 0.01257
+    },
+    {
+      "feature": "NumRotatableBonds",
+      "label": "Rotatable Bonds",
+      "mean_abs_shap": 0.0119
+    },
+    {
+      "feature": "fp_650",
+      "label": "Substructure Bit #650 (Present)",
+      "mean_abs_shap": 0.01161
+    }
+  ],
+  "NR-Aromatase": [
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.02041
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.01554
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.01536
+    },
+    {
+      "feature": "fp_1603",
+      "label": "Substructure Bit #1603 (Present)",
+      "mean_abs_shap": 0.00865
+    },
+    {
+      "feature": "fp_1444",
+      "label": "Substructure Bit #1444 (Present)",
+      "mean_abs_shap": 0.00587
+    },
+    {
+      "feature": "fp_1917",
+      "label": "Substructure Bit #1917 (Present)",
+      "mean_abs_shap": 0.00448
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00435
+    },
+    {
+      "feature": "fp_1152",
+      "label": "Substructure Bit #1152 (Present)",
+      "mean_abs_shap": 0.00358
+    },
+    {
+      "feature": "fp_1060",
+      "label": "Substructure Bit #1060 (Present)",
+      "mean_abs_shap": 0.00353
+    },
+    {
+      "feature": "fp_650",
+      "label": "Substructure Bit #650 (Present)",
+      "mean_abs_shap": 0.00302
+    }
+  ],
+  "NR-ER": [
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.02403
+    },
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.02387
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.01784
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.01369
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.01313
+    },
+    {
+      "feature": "fp_1602",
+      "label": "Substructure Bit #1602 (Present)",
+      "mean_abs_shap": 0.00878
+    },
+    {
+      "feature": "fp_1313",
+      "label": "Substructure Bit #1313 (Present)",
+      "mean_abs_shap": 0.00825
+    },
+    {
+      "feature": "fp_1088",
+      "label": "Substructure Bit #1088 (Present)",
+      "mean_abs_shap": 0.0082
+    },
+    {
+      "feature": "fp_1199",
+      "label": "Substructure Bit #1199 (Present)",
+      "mean_abs_shap": 0.00724
+    },
+    {
+      "feature": "fp_745",
+      "label": "Substructure Bit #745 (Present)",
+      "mean_abs_shap": 0.00605
+    }
+  ],
+  "NR-ER-LBD": [
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.01574
+    },
+    {
+      "feature": "fp_1313",
+      "label": "Substructure Bit #1313 (Present)",
+      "mean_abs_shap": 0.00946
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00737
+    },
+    {
+      "feature": "fp_1152",
+      "label": "Substructure Bit #1152 (Present)",
+      "mean_abs_shap": 0.0067
+    },
+    {
+      "feature": "fp_1019",
+      "label": "Substructure Bit #1019 (Present)",
+      "mean_abs_shap": 0.00592
+    },
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.00547
+    },
+    {
+      "feature": "fp_745",
+      "label": "Substructure Bit #745 (Present)",
+      "mean_abs_shap": 0.00546
+    },
+    {
+      "feature": "fp_622",
+      "label": "Substructure Bit #622 (Present)",
+      "mean_abs_shap": 0.00447
+    },
+    {
+      "feature": "fp_807",
+      "label": "Substructure Bit #807 (Present)",
+      "mean_abs_shap": 0.00399
+    },
+    {
+      "feature": "fp_935",
+      "label": "Substructure Bit #935 (Present)",
+      "mean_abs_shap": 0.00397
+    }
+  ],
+  "NR-PPAR-gamma": [
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.0118
+    },
+    {
+      "feature": "fp_389",
+      "label": "Substructure Bit #389 (Present)",
+      "mean_abs_shap": 0.00551
+    },
+    {
+      "feature": "fp_1199",
+      "label": "Substructure Bit #1199 (Present)",
+      "mean_abs_shap": 0.00517
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.00515
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.00512
+    },
+    {
+      "feature": "fp_1917",
+      "label": "Substructure Bit #1917 (Present)",
+      "mean_abs_shap": 0.00449
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.0042
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.00378
+    },
+    {
+      "feature": "fp_1683",
+      "label": "Substructure Bit #1683 (Present)",
+      "mean_abs_shap": 0.00351
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00289
+    }
+  ],
+  "SR-ARE": [
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.03477
+    },
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.02882
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.01423
+    },
+    {
+      "feature": "TPSA",
+      "label": "Topological Polar Surface Area",
+      "mean_abs_shap": 0.01082
+    },
+    {
+      "feature": "fp_1683",
+      "label": "Substructure Bit #1683 (Present)",
+      "mean_abs_shap": 0.01067
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.00881
+    },
+    {
+      "feature": "fp_1602",
+      "label": "Substructure Bit #1602 (Present)",
+      "mean_abs_shap": 0.00742
+    },
+    {
+      "feature": "NumHAcceptors",
+      "label": "Hydrogen Bond Acceptors",
+      "mean_abs_shap": 0.00667
+    },
+    {
+      "feature": "fp_283",
+      "label": "Substructure Bit #283 (Present)",
+      "mean_abs_shap": 0.00525
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00513
+    }
+  ],
+  "SR-ATAD5": [
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.00999
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.0099
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.0079
+    },
+    {
+      "feature": "fp_294",
+      "label": "Substructure Bit #294 (Present)",
+      "mean_abs_shap": 0.00502
+    },
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.00469
+    },
+    {
+      "feature": "fp_392",
+      "label": "Substructure Bit #392 (Present)",
+      "mean_abs_shap": 0.00451
+    },
+    {
+      "feature": "NumRotatableBonds",
+      "label": "Rotatable Bonds",
+      "mean_abs_shap": 0.00443
+    },
+    {
+      "feature": "TPSA",
+      "label": "Topological Polar Surface Area",
+      "mean_abs_shap": 0.00418
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.00406
+    },
+    {
+      "feature": "fp_1855",
+      "label": "Substructure Bit #1855 (Present)",
+      "mean_abs_shap": 0.00404
+    }
+  ],
+  "SR-HSE": [
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.01873
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.01801
+    },
+    {
+      "feature": "TPSA",
+      "label": "Topological Polar Surface Area",
+      "mean_abs_shap": 0.00977
+    },
+    {
+      "feature": "fp_650",
+      "label": "Substructure Bit #650 (Present)",
+      "mean_abs_shap": 0.00826
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.00701
+    },
+    {
+      "feature": "fp_1917",
+      "label": "Substructure Bit #1917 (Present)",
+      "mean_abs_shap": 0.0062
+    },
+    {
+      "feature": "NumRotatableBonds",
+      "label": "Rotatable Bonds",
+      "mean_abs_shap": 0.00603
+    },
+    {
+      "feature": "fp_1",
+      "label": "Substructure Bit #1 (Present)",
+      "mean_abs_shap": 0.00566
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00442
+    },
+    {
+      "feature": "NumHAcceptors",
+      "label": "Hydrogen Bond Acceptors",
+      "mean_abs_shap": 0.00438
+    }
+  ],
+  "SR-MMP": [
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.05144
+    },
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.03051
+    },
+    {
+      "feature": "fp_1602",
+      "label": "Substructure Bit #1602 (Present)",
+      "mean_abs_shap": 0.01959
+    },
+    {
+      "feature": "fp_1873",
+      "label": "Substructure Bit #1873 (Present)",
+      "mean_abs_shap": 0.01742
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.01446
+    },
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.01242
+    },
+    {
+      "feature": "fp_1917",
+      "label": "Substructure Bit #1917 (Present)",
+      "mean_abs_shap": 0.0107
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00852
+    },
+    {
+      "feature": "fp_875",
+      "label": "Substructure Bit #875 (Present)",
+      "mean_abs_shap": 0.00739
+    },
+    {
+      "feature": "fp_650",
+      "label": "Substructure Bit #650 (Present)",
+      "mean_abs_shap": 0.00673
+    }
+  ],
+  "SR-p53": [
+    {
+      "feature": "MolWt",
+      "label": "Molecular Weight (g/mol)",
+      "mean_abs_shap": 0.02289
+    },
+    {
+      "feature": "MolLogP",
+      "label": "Lipophilicity (LogP)",
+      "mean_abs_shap": 0.01168
+    },
+    {
+      "feature": "fp_1057",
+      "label": "Substructure Bit #1057 (Present)",
+      "mean_abs_shap": 0.01128
+    },
+    {
+      "feature": "fp_1602",
+      "label": "Substructure Bit #1602 (Present)",
+      "mean_abs_shap": 0.00686
+    },
+    {
+      "feature": "fp_1683",
+      "label": "Substructure Bit #1683 (Present)",
+      "mean_abs_shap": 0.00574
+    },
+    {
+      "feature": "TPSA",
+      "label": "Topological Polar Surface Area",
+      "mean_abs_shap": 0.0055
+    },
+    {
+      "feature": "fp_80",
+      "label": "Substructure Bit #80 (Present)",
+      "mean_abs_shap": 0.00542
+    },
+    {
+      "feature": "NumHDonors",
+      "label": "Hydrogen Bond Donors",
+      "mean_abs_shap": 0.00542
+    },
+    {
+      "feature": "fp_1750",
+      "label": "Substructure Bit #1750 (Present)",
+      "mean_abs_shap": 0.00529
+    },
+    {
+      "feature": "fp_1380",
+      "label": "Substructure Bit #1380 (Present)",
+      "mean_abs_shap": 0.00449
+    }
+  ]
+}
