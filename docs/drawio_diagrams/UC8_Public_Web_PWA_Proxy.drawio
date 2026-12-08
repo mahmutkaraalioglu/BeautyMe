@@ -41,7 +41,7 @@
             <mxPoint x="770" y="252" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="19" value="4. Serve compiled Flutter Web PWA (backend/web_dist/index.html + assets)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
+        <mxCell id="19" value="4. Serve Flutter Web PWA shell (index.html + manifest + static assets)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#187D72;fontSize=11;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="770" y="304" as="sourcePoint" />
             <mxPoint x="140" y="304" as="targetPoint" />
