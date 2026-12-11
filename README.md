@@ -1,6 +1,6 @@
 # BeautyMe — Explainable Machine Learning for Risk Assessment of Cosmetic Ingredients
 
-**BeautyMe** is an end-to-end decision support system that predicts potential toxicity-related biological activities of chemical ingredients found on cosmetic and personal care product labels using their molecular structures (SMILES). It pairs transparent, feature-level justifications via **Explainable AI (SHAP)** and **Applicability Domain (AD)** reliability boundaries with **personal skin & allergy compatibility screening**, a **23,718-product catalog**, **barcode & OCR label scanning**, **side-by-side product comparison**, and **Android + iOS/Web PWA** access.
+**BeautyMe** is an end-to-end decision support system that predicts potential toxicity-related biological activities of chemical ingredients found on cosmetic and personal care product labels using their molecular structures (SMILES). It pairs transparent, feature-level justifications via **Explainable AI (SHAP)** and **Applicability Domain (AD)** reliability boundaries with **personal skin & allergy compatibility screening**, a **30,120-product catalog**, **barcode & OCR label scanning**, **side-by-side product comparison**, and **Android + iOS/Web PWA** access.
 
 > **Important Scientific and Legal Disclaimer:** This system is strictly intended for informational and academic research purposes. Model predictions are derived from *in vitro* cellular assay data (Tox21); they do not constitute definitive proof of safety or hazard for finished cosmetic products, do not account for formulation or concentration effects, and do not replace medical advice or regulatory safety assessments.
 
@@ -11,7 +11,7 @@
 * **Cheminformatics & ML/XAI:** Python, RDKit (2D descriptors, Morgan ECFP4 fingerprints, 2D structure PNG rendering), Pandas, NumPy, Scikit-learn, XGBoost, SHAP, Imbalanced-learn.
 * **Backend REST API & Security:** FastAPI (`v1.1.0`, 29 endpoints), Uvicorn, Pydantic, SQLite (CosIng + Open Beauty Facts + User Auth/Profiles/History/Favorites), RapidOCR (ONNX Runtime) + CLAHE label enhancement, `SecurityMiddleware` (per-IP sliding-window rate limiting, 6 MB payload cap, optional `X-App-Key`, SSRF-safe image proxy, `BEAUTYME_PUBLIC_MODE=1` docs hiding).
 * **Cross-Platform Client (Android + Web / iOS Safari PWA):** Flutter (Dart), Material 3, Provider state management, **EN | TR** bilingual interface, **Dual Theme** (Soft Powder Pink Light Mode & Velvet Midnight Navy Dark Mode), on-device ML Kit OCR (Android) + server-side RapidOCR fallback (Web/iOS), live camera barcode scanner (`mobile_scanner`), custom interactive SHAP charts and formulation infographics.
-* **Data Sources:** MoleculeNet Tox21 (`7,831` compounds across 12 endpoints), European Commission CosIng Database (`24,074` INCI entries), PubChem SMILES mapping, Open Beauty Facts (`23,675` products / `17,524` photographed catalog items).
+* **Data Sources:** MoleculeNet Tox21 (`7,831` raw compounds across 12 endpoints; `7,583` after RDKit standardization), European Commission CosIng Database (`24,074` INCI entries), PubChem SMILES mapping, Open Beauty Facts / Open Products Facts / Open Food Facts cosmetic harvest (`30,120` products / `21,217` photographed catalog items).
 
 ---
 
@@ -74,6 +74,27 @@ BeautyMe/
 ---
 
 ## 3. Quick Start
+
+### 3.0. First Run: Build the Datasets & SQLite Database
+
+`backend/data/` is intentionally **not** version-controlled: it holds the raw third-party corpora and a live SQLite database with real user accounts. A fresh clone therefore ships the trained models but no database, and the API will report `degraded` health until you build one.
+
+```bash
+cd backend
+# 1. Place the raw inputs under backend/data/raw/
+#    - tox21.csv                     (MoleculeNet Tox21, 7,831 compounds)
+#    - cosing/COSING_*.csv           (European Commission CosIng exports + annexes)
+# 2. Standardize molecules and build the Tox21 feature matrix + scaffold splits
+venv\Scripts\python.exe -m src.prepare_data
+venv\Scripts\python.exe -m src.splitting
+# 3. Build the CosIng INCI dictionary and resolve SMILES via PubChem
+venv\Scripts\python.exe -m src.map_cosing
+# 4. Populate the product catalog (curated retail list + Open Facts harvest)
+venv\Scripts\python.exe -m src.seed_barcodes
+venv\Scripts\python.exe -m src.expand_barcodes
+```
+
+The twelve trained classifiers in `backend/models/` are committed, so retraining is optional. To reproduce them from scratch instead, run `src.train_models` followed by `src.explainability` (SHAP stability and Applicability Domain calibration).
 
 ### 3.1. Local Development (Backend + Mobile)
 ```bash
