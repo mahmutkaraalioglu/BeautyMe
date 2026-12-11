@@ -118,7 +118,13 @@ MAX_MOL_CACHE_ENTRIES = 4000
 MAX_PROXY_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB cap for upstream product photos
 MAX_UPLOAD_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB decoded image cap for OCR endpoints
 MAX_IMAGE_DIMENSION = 3200
-ALLOWED_PROXY_HOSTS = frozenset({"images.openbeautyfacts.org"})
+ALLOWED_PROXY_HOSTS = frozenset(
+    {
+        "images.openbeautyfacts.org",
+        "images.openproductsfacts.org",
+        "images.openfoodfacts.org",
+    }
+)
 ALLOWED_PROXY_CONTENT_TYPES = frozenset(
     {"image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/avif"}
 )

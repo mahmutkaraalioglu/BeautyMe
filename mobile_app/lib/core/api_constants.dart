@@ -46,7 +46,10 @@ class ApiConstants {
 
   /// Resolve product photo URL safely for both Native (direct) and Web/iOS Safari (same-origin proxy).
   static String resolveProductImageUrl(String rawUrl) {
-    if (kIsWeb && rawUrl.startsWith('https://images.openbeautyfacts.org/')) {
+    if (kIsWeb &&
+        (rawUrl.startsWith('https://images.openbeautyfacts.org/') ||
+         rawUrl.startsWith('https://images.openproductsfacts.org/') ||
+         rawUrl.startsWith('https://images.openfoodfacts.org/'))) {
       return '$baseUrl/products/image-proxy?url=${Uri.encodeQueryComponent(rawUrl)}';
     }
     return rawUrl;
